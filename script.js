@@ -23,10 +23,10 @@ const PHOTOS = [
 ].map((id) => unsplash(id, 1200, 1650));
 
 const LENGTHS = [
-  { label: 'Chin', y: 284 },
-  { label: 'Neck', y: 340 },
-  { label: 'Shoulder', y: 420 },
-  { label: 'Mid-back', y: 478 },
+  { label: 'Chin', y: 270 },
+  { label: 'Neck', y: 330 },
+  { label: 'Shoulder', y: 412 },
+  { label: 'Mid-back', y: 476 },
   { label: 'Long, just a trim', y: 520 },
 ];
 
@@ -194,7 +194,7 @@ function setupForm() {
 
 /* ---------- still mode: open the CSS hero mirror once ---------- */
 function openStillHero() {
-  requestAnimationFrame(() => $('.trip-hero')?.classList.add('is-open'));
+  setTimeout(() => $('.trip-hero')?.classList.add('is-open'), 80);
 }
 
 /* ---------- 3D mode ---------- */
