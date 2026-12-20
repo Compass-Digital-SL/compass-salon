@@ -2,7 +2,7 @@
 
 ## Libraries
 - three.js 0.187.0, MIT (bundled into assets/js/scene.js with esbuild 0.28.2)
-- Fonts from Fontsource 5.3.1, SIL Open Font License: Playfair Display (italic 400, 500), Be Vietnam Pro (400, 500, 600)
+- Fonts from Fontsource 5.3.1, SIL Open Font License: Playfair Display (italic 400, 500), Plus Jakarta Sans (400, 500, 600)
 
 ## Photos
 All from Unsplash under the Unsplash License (free, not Unsplash+), checked on the Unsplash search pages on 2026-12-20, hotlinked from images.unsplash.com.

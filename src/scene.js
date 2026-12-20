@@ -10,7 +10,7 @@ const FRAME = 0.07;
 const DEPTH = 0.06;
 const SHELF_Y = -CENTRE_H / 2 - 0.16;
 const CHROME = 0xdfe3e8;
-const ORCHID = new THREE.Color(0xa11fc4);
+const ORCHID = new THREE.Color(0x9b3a84); // comb-edge glow, a lighter plum
 const FOV = 35;
 const TAN = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
 
@@ -117,7 +117,7 @@ function stoneTexture() {
   const g = c.getContext('2d'); g.fillStyle = '#c9cdd2'; g.fillRect(0, 0, 512, 512);
   for (let i = 0; i < 2600; i++) {
     const r = Math.random() * 2.4 + 0.4; const v = Math.random();
-    g.fillStyle = v < 0.08 ? 'rgba(161,31,196,0.5)' : v < 0.5 ? 'rgba(70,74,82,0.35)' : 'rgba(255,255,255,0.45)';
+    g.fillStyle = v < 0.08 ? 'rgba(90,24,70,0.45)' : v < 0.5 ? 'rgba(70,74,82,0.35)' : 'rgba(255,255,255,0.45)';
     g.beginPath(); g.arc(Math.random() * 512, Math.random() * 512, r, 0, 6.283); g.fill();
   }
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 1);
@@ -229,7 +229,7 @@ export function createScene(canvas, { photos, label = 'HINDSIGHT', onFrame, test
   const chrome = new THREE.MeshPhysicalMaterial({ color: CHROME, metalness: 1, roughness: 0.16, clearcoat: 0.4, envMapIntensity: 1.2 });
   const steel = new THREE.MeshPhysicalMaterial({ color: 0xd4d8de, metalness: 1, roughness: 0.22 });
   const acetate = new THREE.MeshPhysicalMaterial({ color: 0x15171a, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.15 });
-  const orchidPlastic = new THREE.MeshPhysicalMaterial({ color: 0xa11fc4, roughness: 0.25, clearcoat: 0.8, transparent: true, opacity: 0.82 });
+  const orchidPlastic = new THREE.MeshPhysicalMaterial({ color: 0x5a1846, roughness: 0.25, clearcoat: 0.8, transparent: true, opacity: 0.85 });
   const wood = new THREE.MeshStandardMaterial({ color: 0x2a2320, roughness: 0.55 });
   const bristle = new THREE.MeshStandardMaterial({ color: 0x1b1c1f, roughness: 0.6 });
 
@@ -274,7 +274,7 @@ export function createScene(canvas, { photos, label = 'HINDSIGHT', onFrame, test
 
   // shelf with tools
   const shelf = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.08, 0.9),
-    new THREE.MeshPhysicalMaterial({ map: stoneTexture(), roughness: 0.45, clearcoat: 0.5, clearcoatRoughness: 0.3 }));
+    new THREE.MeshPhysicalMaterial({ map: stoneTexture(), color: 0xe4f1e9, roughness: 0.45, clearcoat: 0.5, clearcoatRoughness: 0.3 }));
   shelf.position.set(0, SHELF_Y - 0.04, 0.32); shelf.receiveShadow = true; world.add(shelf);
   const comb = makeComb(acetate); comb.position.set(-1.05, SHELF_Y + 0.006, 0.42); comb.rotation.z = 0.2; world.add(comb);
   const scissors = makeScissors(steel); scissors.position.set(0.95, SHELF_Y + 0.02, 0.5); scissors.rotation.z = -0.5; world.add(scissors);

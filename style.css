@@ -1,25 +1,25 @@
 /* HINDSIGHT: see DESIGN.md for tokens and rules */
 @font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 400; font-display: swap; src: url("assets/fonts/playfair-display-latin-400-italic.woff2") format("woff2"); }
 @font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 500; font-display: swap; src: url("assets/fonts/playfair-display-latin-500-italic.woff2") format("woff2"); }
-@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/be-vietnam-pro-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 500; font-display: swap; src: url("assets/fonts/be-vietnam-pro-latin-500-normal.woff2") format("woff2"); }
-@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-weight: 600; font-display: swap; src: url("assets/fonts/be-vietnam-pro-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/plus-jakarta-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("assets/fonts/plus-jakarta-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("assets/fonts/plus-jakarta-sans-latin-600-normal.woff2") format("woff2"); }
 
 :root {
-  --silver-0: #ECEEF0;
-  --silver-1: #D5D8DC;
-  --silver-2: #C2C7CD;
-  --silver-3: #A9AFB7;
-  --hairline: #9CA2AA;
-  --ink: #15171A;
-  --ink-2: #3D4148;
-  --ink-3: #565B63;
-  --orchid: #A11FC4;
-  --orchid-ink: #8A16A8;
-  --orchid-soft: #E9D3F0;
+  --silver-0: #E7F3EC;
+  --silver-1: #D3EBDD;
+  --silver-2: #BEDDCB;
+  --silver-3: #A3C9B5;
+  --hairline: #8DB09F;
+  --ink: #10201A;
+  --ink-2: #2E463B;
+  --ink-3: #456055;
+  --orchid: #5A1846;
+  --orchid-ink: #5A1846;
+  --orchid-soft: #EAD7E3;
   --white: #FFFFFF;
   --display: "Playfair Display", "Iowan Old Style", Georgia, serif;
-  --body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --r-ctl: 10px;
   --r-card: 14px;
@@ -51,10 +51,10 @@ a { color: inherit; }
   border-radius: 999px; border: 0; background: var(--orchid); color: var(--white); font: 500 1rem/1 var(--body);
   text-decoration: none; cursor: pointer; transition: background-color 0.2s var(--ease), transform 0.2s var(--ease);
 }
-.btn:hover { background: var(--orchid-ink); }
+.btn:hover { background: #42102F; }
 .btn:active { transform: translateY(1px); }
 .btn-quiet { background: var(--ink); }
-.btn-quiet:hover { background: #2a2d33; }
+.btn-quiet:hover { background: #1f3a2f; }
 .link { background: none; border: 0; padding: 12px 4px; font: 500 1rem/1 var(--body); color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--orchid); cursor: pointer; }
 .link:hover { color: var(--orchid-ink); }
 .actions { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 8px; }
@@ -63,7 +63,7 @@ a { color: inherit; }
 .top { position: fixed; inset: 0 0 auto 0; z-index: 30; height: 64px; display: flex; align-items: center; justify-content: center; padding: 0 20px; padding-top: env(safe-area-inset-top); pointer-events: none; }
 .top > * { pointer-events: auto; }
 .brand { font: italic 500 1.5rem/1 var(--display); text-decoration: none; letter-spacing: 0.01em; }
-.top-book { position: absolute; right: max(20px, env(safe-area-inset-right)); top: 50%; transform: translateY(-50%); font-weight: 500; font-size: 0.95rem; text-decoration: none; padding: 10px 14px; border-radius: 999px; background: rgba(236, 238, 240, 0.7); border: 1px solid var(--hairline); }
+.top-book { position: absolute; right: max(20px, env(safe-area-inset-right)); top: 50%; transform: translateY(-50%); font-weight: 500; font-size: 0.95rem; text-decoration: none; padding: 10px 14px; border-radius: 999px; background: rgba(231, 243, 236, 0.7); border: 1px solid var(--hairline); }
 .top-book:hover { border-color: var(--orchid); color: var(--orchid-ink); }
 
 .fan { position: absolute; left: max(16px, env(safe-area-inset-left)); top: 10px; }
@@ -99,7 +99,7 @@ a { color: inherit; }
 .fan-list a::after { content: ""; position: absolute; inset: -6px -4px; } /* bigger target */
 
 @media (max-width: 760px) {
-  .fan-list { display: none; position: fixed; left: 12px; right: 12px; top: 64px; flex-direction: column; gap: 0; background: rgba(236,238,240,0.97); border: 1px solid var(--hairline); border-radius: var(--r-card); padding: 8px; box-shadow: 0 16px 40px rgba(21,23,26,0.18); }
+  .fan-list { display: none; position: fixed; left: 12px; right: 12px; top: 64px; flex-direction: column; gap: 0; background: rgba(231,243,236,0.97); border: 1px solid var(--hairline); border-radius: var(--r-card); padding: 8px; box-shadow: 0 16px 40px rgba(21,23,26,0.18); }
   .fan.is-open .fan-list { display: flex; }
   .fan-list a { width: auto; height: auto; transform: none; display: flex; align-items: center; gap: 12px; padding: 10px 8px; min-height: 44px; }
   .fan-list a .strand { position: static; width: var(--len); height: 6px; border-radius: 3px 40% 40% 3px; flex: none; background: linear-gradient(90deg, color-mix(in srgb, var(--hue) 75%, #fff), var(--hue) 55%, color-mix(in srgb, var(--hue) 70%, #000)); }
@@ -152,10 +152,10 @@ a { color: inherit; }
 .is-3d .ch .copy { position: sticky; top: 24svh; width: min(500px, 42vw); pointer-events: auto; transition: opacity 0.25s linear; }
 .is-3d .ch .trip { display: none; }
 .is-3d .hint { display: block; position: sticky; bottom: 24px; z-index: 2; width: var(--wrap); margin: -60px auto 0; height: 36px; pointer-events: none; text-align: right; }
-.is-3d .hint span { display: inline-block; font-size: 0.82rem; color: var(--ink-2); background: rgba(236,238,240,0.75); border: 1px solid var(--hairline); padding: 6px 12px; border-radius: 999px; }
+.is-3d .hint span { display: inline-block; font-size: 0.82rem; color: var(--ink-2); background: rgba(231,243,236,0.75); border: 1px solid var(--hairline); padding: 6px 12px; border-radius: 999px; }
 .is-3d .ch-hero .copy { top: 20svh; }
 @media (max-width: 860px) {
-  .is-3d .ch .copy { width: auto; top: auto; position: sticky; bottom: 0; margin-top: 62svh; padding: 18px 18px 20px; border-radius: var(--r-card); background: rgba(236,238,240,0.9); border: 1px solid rgba(156,162,170,0.7); -webkit-backdrop-filter: none; }
+  .is-3d .ch .copy { width: auto; top: auto; position: sticky; bottom: 0; margin-top: 62svh; padding: 18px 18px 20px; border-radius: var(--r-card); background: rgba(231,243,236,0.9); border: 1px solid rgba(156,162,170,0.7); -webkit-backdrop-filter: none; }
   .is-3d .ch-hero .copy { margin-top: 52svh; }
   .is-3d .ch h1 { font-size: clamp(1.9rem, 8vw, 2.6rem); }
   .is-3d .ch h2 { font-size: clamp(1.6rem, 7vw, 2.2rem); margin-bottom: 10px; }
@@ -171,7 +171,7 @@ a { color: inherit; }
 
 /* ---------- services: foils ---------- */
 .services, .work, .book, .contact { position: relative; z-index: 2; padding: 120px 0; }
-.services { background: linear-gradient(180deg, transparent, rgba(236,238,240,0.6) 20%); }
+.services { background: linear-gradient(180deg, transparent, rgba(231,243,236,0.6) 20%); }
 .sub { font-size: 1.1rem; color: var(--ink-2); margin-top: 16px; }
 .sample-note { font-size: 0.85rem; color: var(--ink-3); border-left: 2px solid var(--orchid); padding-left: 10px; }
 .foils { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; perspective: 1200px; }
@@ -225,7 +225,7 @@ a { color: inherit; }
 .viewer-close { display: block; margin: 14px auto 0; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: var(--silver-0); font: 500 1rem var(--body); cursor: pointer; }
 
 /* ---------- booking: the length line ---------- */
-.book { background: linear-gradient(180deg, rgba(236,238,240,0.0), rgba(236,238,240,0.65) 15%, rgba(236,238,240,0.65)); }
+.book { background: linear-gradient(180deg, rgba(231,243,236,0.0), rgba(231,243,236,0.65) 15%, rgba(231,243,236,0.65)); }
 .lengthline { margin-top: 44px; display: grid; grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.2fr); gap: 48px; align-items: start; }
 .profile { position: sticky; top: 90px; background: var(--silver-1); border-radius: 18px; padding: 18px 18px 22px; border: 8px solid transparent; background: linear-gradient(var(--silver-0), var(--silver-1)) padding-box, linear-gradient(135deg, #f7f8fa, #8f959d 40%, #eef0f2 60%, #7f858d) border-box; }
 .profile svg { width: 100%; height: auto; display: block; touch-action: none; cursor: ns-resize; --hair: #1b1714; --hair-2: #3a2c24; }
