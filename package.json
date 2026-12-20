@@ -1,0 +1,15 @@
+{
+  "name": "compass-salon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HINDSIGHT, a fictional Compass Digital concept landing page for a Colombo hair salon",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "bundle": "esbuild src/scene.js --bundle --format=esm --minify --target=es2020 --outfile=assets/js/scene.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
+  }
+}
