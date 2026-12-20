@@ -204,9 +204,9 @@ function makeHandMirror(chromeMat) {
 }
 
 /* ---------- the scene ---------- */
-export function createScene(canvas, { photos, label = 'HINDSIGHT', onFrame } = {}) {
+export function createScene(canvas, { photos, label = 'HINDSIGHT', onFrame, testRenderer } = {}) {
   const isSmall = Math.min(innerWidth, innerHeight) < 700;
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !isSmall, alpha: true, powerPreference: 'high-performance' });
+  const renderer = testRenderer || new THREE.WebGLRenderer({ canvas, antialias: !isSmall, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, isSmall ? 1.5 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
@@ -214,9 +214,8 @@ export function createScene(canvas, { photos, label = 'HINDSIGHT', onFrame } = {
   renderer.setClearColor(0x000000, 0);
 
   const scene = new THREE.Scene();
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environment = env;
+  const pmrem = testRenderer ? { dispose() {} } : new THREE.PMREMGenerator(renderer);
+  if (!testRenderer) scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.05, 60);
   scene.add(new THREE.HemisphereLight(0xf2f4f8, 0x6b6f78, 0.5));
@@ -404,5 +403,6 @@ export function createScene(canvas, { photos, label = 'HINDSIGHT', onFrame } = {
     start() { if (!running) { running = true; raf = requestAnimationFrame(frame); } },
     stop() { running = false; cancelAnimationFrame(raf); },
     dispose() { this.stop(); renderer.dispose(); pmrem.dispose(); },
+    _step(time) { update(time); return { camera, wings, hand, world }; },
   };
 }
