@@ -183,10 +183,10 @@ a { color: inherit; }
   background:
     repeating-linear-gradient(170deg, rgba(255,255,255,0.55) 0 2px, rgba(120,126,134,0.25) 2px 5px, rgba(255,255,255,0.1) 5px 9px),
     linear-gradient(120deg, #f4f6f8, #a3a9b1 35%, #eef0f3 55%, #8c929a 80%, #e9ecef);
-  box-shadow: 0 -6px 16px rgba(21,23,26,0.18); transform-origin: 50% 0; transition: transform 0.7s var(--ease);
+  box-shadow: 0 -6px 16px rgba(21,23,26,0.18); transform-origin: 50% 100%; transition: transform 0.7s var(--ease), opacity 0.5s var(--ease) 0.2s;
 }
 .foil-name { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 2; font: italic 500 1.55rem/1.1 var(--display); color: var(--ink); transition: opacity 0.3s; }
-.foil > button[aria-expanded="true"]::before { transform: rotateX(-165deg) translateY(2px); }
+.foil > button[aria-expanded="true"]::before { transform: perspective(700px) rotateX(78deg); opacity: 0; }
 .foil > button[aria-expanded="true"] .foil-name { opacity: 0; }
 .foil > button:hover img { transform: scale(1.025); }
 .foil-in { padding: 14px 4px 0; }

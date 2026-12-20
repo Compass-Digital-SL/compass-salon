@@ -118,7 +118,7 @@ function updateGalleryTilt() {
 /* ---------- booking: the length line ---------- */
 function setupForm() {
   const form = $('.lengthline');
-  const range = form.elements.length;
+  const range = form.elements.namedItem("hairlength");
   const out = $('#len-out'); const rect = $('#len-rect'); const line = $('#len-line'); const snips = $('#len-scissors');
   const svg = $('.profile svg');
   const day = form.elements.day;
